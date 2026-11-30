@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropCast SL - Urban Crop Forecasting System</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col font-sans">
+
+    <!-- Top Navigation (M අකුර ඉවත් කරන ලදී) -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center space-x-3">
+            <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-sm">
+                <i class="fa-solid fa-seedling text-xl"></i>
+            </div>
+            <div>
+                <span class="font-bold text-slate-900 text-lg">CropCast SL</span>
+                <span class="block text-xs text-slate-500">Smart Crop Forecasting System</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl mx-auto px-6 py-10 w-full">
+
+        <!-- STEP 1: District Selection -->
+        <section id="step-1" class="space-y-8">
+            <div>
+                <span class="text-emerald-700 font-semibold text-xs tracking-wider uppercase">Step 1 of 3</span>
+                <h1 class="text-3xl font-bold text-slate-900 mt-1">Where is your garden located?</h1>
+                <p class="text-slate-600 mt-2">Select your district in the Western Province to get location-specific market demand and yields.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Colombo -->
+                <div onclick="selectDistrict('Colombo')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 cursor-pointer rounded-2xl p-6 shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold text-slate-900">Colombo</h3>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-full">High demand</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Premium urban market with high restaurant and supermarket buyer demand (+18% price premium).</p>
+                    </div>
+                    <div class="text-emerald-700 font-semibold text-sm flex items-center space-x-2">
+                        <span>Select Colombo</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Gampaha -->
+                <div onclick="selectDistrict('Gampaha')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 cursor-pointer rounded-2xl p-6 shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold text-slate-900">Gampaha</h3>
+                            <span class="bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-1 rounded-full">Rising demand</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Rapidly urbanising peri-urban consumer base with strong middle-class growth (+4% price premium).</p>
+                    </div>
+                    <div class="text-emerald-700 font-semibold text-sm flex items-center space-x-2">
+                        <span>Select Gampaha</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                </div>
+
+                <!-- Kalutara -->
+                <div onclick="selectDistrict('Kalutara')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 cursor-pointer rounded-2xl p-6 shadow-sm transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-2xl font-bold text-slate-900">Kalutara</h3>
+                            <span class="bg-slate-100 text-slate-700 text-xs font-semibold px-2.5 py-1 rounded-full">Moderate demand</span>
+                        </div>
+                        <p class="text-slate-600 text-sm mb-4">Coastal market with steady year-round fresh produce turnover (-4% vs baseline).</p>
+                    </div>
+                    <div class="text-emerald-700 font-semibold text-sm flex items-center space-x-2">
+                        <span>Select Kalutara</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: Plot Size Configuration -->
+        <section id="step-2" class="hidden space-y-8">
+            <div>
+                <button onclick="showStep(1)" class="text-sm text-emerald-700 font-semibold mb-3 flex items-center space-x-1">
+                    <i class="fa-solid fa-chevron-left text-xs"></i> <span>Back to districts</span>
+                </button>
+                <span class="text-emerald-700 font-semibold text-xs tracking-wider uppercase">Step 2 of 3 • <span id="lbl-district">Colombo</span></span>
+                <h1 class="text-3xl font-bold text-slate-900 mt-1">How large is your plot?</h1>
+                <p class="text-slate-600 mt-2">Enter your garden area in perches (Department of Agriculture standard for home gardening).</p>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl p-8 shadow-sm max-w-xl space-y-6">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-2">Plot size (Perches)</label>
+                    <input type="number" id="input-perches" value="4" min="0.5" max="40" step="0.5" oninput="calculateArea(this.value)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-2xl font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">Square Meters</span>
+                        <span id="res-sqm" class="text-lg font-bold text-slate-900">101.2 m²</span>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <span class="text-xs text-slate-500 block">Square Feet</span>
+                        <span id="res-sqft" class="text-lg font-bold text-slate-900">1,089 sq ft</span>
+                    </div>
+                </div>
+
+                <button onclick="showStep(3)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-4 rounded-xl transition shadow-sm text-lg">
+                    Generate Crop Forecast <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 3: Forecast Dashboard -->
+        <section id="step-3" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <button onclick="showStep(2)" class="text-sm text-emerald-700 font-semibold mb-2 flex items-center space-x-1">
+                        <i class="fa-solid fa-chevron-left text-xs"></i> <span>Change plot size</span>
+                    </button>
+                    <h1 class="text-3xl font-bold text-slate-900">Crop Forecast — August 2026</h1>
+                    <p class="text-slate-600 text-sm mt-1">Recommended crops for your <span id="lbl-perches-summary">4</span> perch plot in <span id="lbl-district-summary">Colombo</span>.</p>
+                </div>
+            </div>
+
+            <!-- Table (Table Headers දැන් කළු පැහැයෙන් සහ වඩාත් පැහැදිලිව ලොකු කර ඇත) -->
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-300 text-sm font-bold text-slate-900 uppercase bg-slate-100">
+                            <th class="py-4 px-6 tracking-wide">Crop Name & Variety Details</th>
+                            <th class="py-4 px-6 tracking-wide">Est. Yield</th>
+                            <th class="py-4 px-6 tracking-wide">Price / Kg</th>
+                            <th class="py-4 px-6 tracking-wide">Est. Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody id="forecast-results" class="divide-y divide-slate-100 text-sm">
+                        <!-- Backend එකෙන් එන දත්ත මෙහි පෙන්වනු ලැබේ -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript Navigation & Backend API Connection -->
+    <script>
+        let selectedDistrict = 'Colombo';
+        let currentPerches = 4;
+
+        function selectDistrict(district) {
+            selectedDistrict = district;
+            document.getElementById('lbl-district').innerText = district;
+            document.getElementById('lbl-district-summary').innerText = district;
+            showStep(2);
+        }
+
+        function calculateArea(val) {
+            currentPerches = parseFloat(val) || 0;
+            let sqm = (currentPerches * 25.3).toFixed(1);
+            let sqft = Math.round(currentPerches * 272);
+            document.getElementById('res-sqm').innerText = sqm + ' m²';
+            document.getElementById('res-sqft').innerText = sqft.toLocaleString() + ' sq ft';
+            document.getElementById('lbl-perches-summary').innerText = currentPerches;
+        }
+
+        async function showStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            // Step 3 වෙත පැමිණි විට Backend API එකෙන් දත්ත ලබා ගැනීම
+            if (step === 3) {
+                try {
+                    const response = await fetch(`http://127.0.0.1:8000/api/forecast?district=${encodeURIComponent(selectedDistrict)}&perches=${currentPerches}`, {
+                        method: 'POST'
+                    });
+                    const data = await response.json();
+                    
+                    if (data && data.forecasts) {
+                        const tableBody = document.getElementById('forecast-results');
+                        tableBody.innerHTML = ''; // පරණ දත්ත ඉවත් කිරීම
+
+                        data.forecasts.forEach(item => {
+                            const row = document.createElement('tr');
+                            row.innerHTML = `
+                                <td class="py-4 px-6 font-bold text-slate-900">
+                                    ${item.crop}
+                                    <span class="block text-xs font-normal text-emerald-700 mt-0.5">Variety: ${item.variety_names || 'Standard'}</span>
+                                </td>
+                                <td class="py-4 px-6 text-slate-800 font-semibold">${item.yield_kg} kg</td>
+                                <td class="py-4 px-6 text-slate-600">LKR ${item.price_per_kg}</td>
+                                <td class="py-4 px-6 font-bold text-emerald-700">LKR ${item.revenue_lkr.toLocaleString()}</td>
+                            `;
+                            tableBody.appendChild(row);
+                        });
+                    }
+                } catch (error) {
+                    console.error('Error connecting to FastAPI backend:', error);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

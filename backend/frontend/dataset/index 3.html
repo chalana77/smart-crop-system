@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropCast SL - Urban Crop Forecasting System</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        /* Background Slideshow Styling for Hero Banner */
+        .bg-slideshow {
+            background-size: cover;
+            background-position: center;
+            transition: background-image 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col text-slate-800">
+
+    <!-- Top Institutional Bar with Updated Text & Number -->
+    <div class="bg-emerald-900 text-emerald-100 text-xs py-2 px-6 flex justify-between items-center border-b border-emerald-800">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-seedling text-emerald-400"></i>
+            <span class="font-medium">Smart crop forecasting and market demand prediction system</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-4">
+            <span><i class="fa-solid fa-phone mr-1"></i> 0783980704</span>
+            <span><i class="fa-solid fa-envelope mr-1"></i> info@cropcast.agricol.lk</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header with Clickable Logo -->
+    <header class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between sticky top-0 z-50 shadow-sm">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="showStep(1)">
+            <img src="logo.png" alt="CropCast SL Logo" class="h-10 md:h-12 w-auto object-contain">
+        </div>
+
+        <!-- Language Selector Dropdown -->
+        <div class="flex items-center space-x-2 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl shadow-inner">
+            <i class="fa-solid fa-globe text-emerald-600 text-sm"></i>
+            <span class="text-xs font-bold text-slate-600">Language:</span>
+            <select id="languageSelector" onchange="changeLanguage(this.value)" class="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
+                <option value="en">English</option>
+                <option value="si">සිංහල</option>
+                <option value="ta">தமிழ்</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Hero Banner with Auto-Moving Images Slideshow Background (Visible ONLY on Step 1) -->
+    <div id="hero-banner" class="bg-slideshow relative bg-emerald-900 text-white py-48 px-6 shadow-lg overflow-hidden transition-all duration-1000" style="background-image: url('1718322056_legumes-faciles-a-cultiver-10-trucs-et-astuces-pour-reussir-son-jardin.jpg');">
+        <!-- Dark Overlay for text readability -->
+        <div class="absolute inset-0 bg-emerald-950/75"></div>
+
+        <div class="relative max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center z-10">
+            <div class="space-y-3 max-w-2xl">
+                <span class="bg-emerald-800 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full border border-emerald-700">Western Province Initiative</span>
+                <h1 id="hero-title" class="text-3xl md:text-4xl font-extrabold tracking-tight">Urban & Home Garden Decision Support</h1>
+                <p id="hero-desc" class="text-emerald-100 text-sm md:text-base leading-relaxed">AI-powered predictive modeling for optimal yield forecasting and market revenue estimation in Colombo, Gampaha, and Kalutara districts.</p>
+            </div>
+            <div class="mt-6 md:mt-0 hidden lg:block">
+                <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/20 text-center shadow-xl">
+                    <i class="fa-solid fa-chart-line text-4xl text-emerald-400 mb-2"></i>
+                    <p class="text-xs font-semibold text-white">High Accuracy Model</p>
+                    <p class="text-lg font-bold text-emerald-200">R² Score: 0.9387</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow w-full py-10 px-6">
+        <div class="max-w-6xl mx-auto bg-white/95 backdrop-blur-sm rounded-3xl p-6 md:p-10 shadow-2xl border border-slate-200">
+
+            <!-- STEP 1: District Selection -->
+            <section id="step-1" class="space-y-8">
+                <div>
+                    <span id="step1-tag" class="text-emerald-700 font-bold text-xs tracking-wider uppercase bg-emerald-100 px-3 py-1 rounded-full">Step 1 of 3</span>
+                    <h2 id="step1-title" class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">Where is your garden located?</h2>
+                    <p id="step1-desc" class="text-slate-600 mt-1 text-sm md:text-base">Select your district in the Western Province to get location-specific market demand and yields.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Colombo -->
+                    <div onclick="selectDistrict('Colombo')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 hover:shadow-xl cursor-pointer rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 id="card-title-colombo" class="text-2xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Colombo</h3>
+                                <span id="badge-colombo" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">High demand</span>
+                            </div>
+                            <p id="desc-colombo" class="text-slate-600 text-sm mb-6 leading-relaxed">Premium urban market with high restaurant and supermarket buyer demand (+18% price premium).</p>
+                        </div>
+                        <div class="text-emerald-700 font-bold text-sm flex items-center space-x-2 group-hover:translate-x-1 transition-transform">
+                            <span id="btn-colombo">Select Colombo</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Gampaha -->
+                    <div onclick="selectDistrict('Gampaha')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 hover:shadow-xl cursor-pointer rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 id="card-title-gampaha" class="text-2xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Gampaha</h3>
+                                <span id="badge-gampaha" class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Rising demand</span>
+                            </div>
+                            <p id="desc-gampaha" class="text-slate-600 text-sm mb-6 leading-relaxed">Rapidly urbanising peri-urban consumer base with strong middle-class growth (+4% price premium).</p>
+                        </div>
+                        <div class="text-emerald-700 font-bold text-sm flex items-center space-x-2 group-hover:translate-x-1 transition-transform">
+                            <span id="btn-gampaha">Select Gampaha</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+
+                    <!-- Kalutara -->
+                    <div onclick="selectDistrict('Kalutara')" class="bg-white border-2 border-slate-200 hover:border-emerald-600 hover:shadow-xl cursor-pointer rounded-2xl p-6 transition-all duration-300 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 id="card-title-kalutara" class="text-2xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Kalutara</h3>
+                                <span id="badge-kalutara" class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">Moderate demand</span>
+                            </div>
+                            <p id="desc-kalutara" class="text-slate-600 text-sm mb-6 leading-relaxed">Coastal market with steady year-round fresh produce turnover (-4% vs baseline).</p>
+                        </div>
+                        <div class="text-emerald-700 font-bold text-sm flex items-center space-x-2 group-hover:translate-x-1 transition-transform">
+                            <span id="btn-kalutara">Select Kalutara</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: Plot Size Configuration with Swapped Layout (Form Left, Image Right) -->
+            <section id="step-2" class="hidden space-y-8">
+                <div>
+                    <button onclick="showStep(1)" class="text-sm text-emerald-700 font-bold mb-3 flex items-center space-x-1 hover:underline">
+                        <i class="fa-solid fa-chevron-left text-xs"></i> <span id="back-dist-text">Back to districts</span>
+                    </button>
+                    <span id="step2-tag" class="text-emerald-700 font-bold text-xs tracking-wider uppercase bg-emerald-100 px-3 py-1 rounded-full">Step 2 of 3 • <span id="lbl-district">Colombo</span></span>
+                    <h2 id="step2-title" class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-3">How large is your plot?</h2>
+                    <p id="step2-desc" class="text-slate-600 mt-1 text-sm md:text-base">Enter your garden area in perches (Department of Agriculture standard for home gardening).</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Side: Plot Size Form Card -->
+                    <div class="lg:col-span-7 bg-white border border-slate-200 rounded-3xl p-8 shadow-xl space-y-6">
+                        <div>
+                            <label id="label-plot-size" class="block text-sm font-bold text-slate-700 mb-2">Plot size (Perches)</label>
+                            <input type="number" id="input-perches" value="4" min="0.5" max="40" step="0.5" oninput="calculateArea(this.value)" class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-3.5 text-2xl font-extrabold text-slate-900 focus:outline-none focus:border-emerald-600 transition">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
+                                <span id="sqm-label" class="text-xs font-semibold text-emerald-800 block">Square Meters</span>
+                                <span id="res-sqm" class="text-xl font-extrabold text-slate-900 mt-1 block">101.2 m²</span>
+                            </div>
+                            <div class="bg-emerald-50/50 p-4 rounded-2xl border border-emerald-100">
+                                <span id="sqft-label" class="text-xs font-semibold text-emerald-800 block">Square Feet</span>
+                                <span id="res-sqft" class="text-xl font-extrabold text-slate-900 mt-1 block">1,089 sq ft</span>
+                            </div>
+                        </div>
+
+                        <button id="btn-gen-forecast" onclick="showStep(3)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl transition shadow-lg shadow-emerald-600/20 text-lg flex items-center justify-center space-x-2">
+                            <span>Generate Crop Forecast</span> <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Right Side: Card with User Image Only (No text below) -->
+                    <div class="lg:col-span-5 bg-white border border-slate-200 rounded-3xl p-5 shadow-xl">
+                        <img src="granjero-que-usa-cultivos-cobertura-construir-fondo-organico_987764-48558.jpg" alt="Farmer in garden" class="w-full h-80 object-cover rounded-2xl shadow-md">
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3: Forecast Dashboard -->
+            <section id="step-3" class="hidden space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <div>
+                        <button onclick="showStep(2)" class="text-sm text-emerald-700 font-bold mb-2 flex items-center space-x-1 hover:underline">
+                            <i class="fa-solid fa-chevron-left text-xs"></i> <span id="back-plot-text">Change plot size</span>
+                        </button>
+                        <h1 id="step3-title" class="text-2xl md:text-3xl font-extrabold text-slate-900">Crop Forecast — October 2026</h1>
+                        <p id="step3-desc-text" class="text-slate-600 text-sm mt-1">Recommended crops for your <span id="lbl-perches-summary" class="font-bold text-emerald-700">4</span> perch plot in <span id="lbl-district-summary" class="font-bold text-emerald-700">Colombo</span>.</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 px-4 py-3 rounded-2xl text-emerald-800 text-xs font-bold flex items-center space-x-2">
+                        <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
+                        <span>Market Demand Verified</span>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs font-extrabold text-slate-600 uppercase bg-slate-50 tracking-wider">
+                                <th id="th-crop" class="py-4 px-6">Crop Name & Variety Details</th>
+                                <th id="th-yield" class="py-4 px-6">Est. Yield</th>
+                                <th id="th-price" class="py-4 px-6">Price / Kg</th>
+                                <th id="th-revenue" class="py-4 px-6">Est. Revenue</th>
+                            </tr>
+                        </thead>
+                        <tbody id="forecast-results" class="divide-y divide-slate-100 text-sm">
+                            <!-- Backend data rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Professional Footer -->
+    <footer class="bg-emerald-900 text-emerald-100 text-xs py-8 px-6 mt-auto border-t border-emerald-800 z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <img src="logo.png" alt="CropCast SL Logo" class="h-8 w-auto object-contain bg-white/10 p-1 rounded-lg">
+                <div>
+                    <p class="font-bold text-white text-sm">CropCast SL Project</p>
+                    <p class="text-emerald-200">Department of Biosystems Technology, General Sir John Kotelawala Defence University.</p>
+                </div>
+            </div>
+            <div class="text-center md:text-right">
+                <p>&copy; 2026 CropCast SL. All rights reserved.</p>
+                <p class="text-emerald-200 mt-1">Designed for Urban Home Gardeners in Western Province.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript & Slideshow Script -->
+    <script>
+        let selectedDistrict = 'Colombo';
+        let currentPerches = 4;
+        let currentLang = 'en';
+        let lastForecastData = null;
+
+        // Background Slideshow Array for Hero Banner (4 Images)
+        const bgImages = [
+            '1718322056_legumes-faciles-a-cultiver-10-trucs-et-astuces-pour-reussir-son-jardin.jpg',
+            'b6ab2e2d69de465de0ef34ef554f4a81.jpg',
+            'dafeb3823d8d0ec2b6358d9ad343dbfa.jpg',
+            'giftiges-gemuese.jpg'
+        ];
+        let currentBgIndex = 0;
+
+        // Auto move background images every 4 seconds on Hero Banner
+        setInterval(() => {
+            currentBgIndex = (currentBgIndex + 1) % bgImages.length;
+            const heroBanner = document.getElementById('hero-banner');
+            if (heroBanner && heroBanner.style.display !== 'none') {
+                heroBanner.style.backgroundImage = `url('${bgImages[currentBgIndex]}')`;
+            }
+        }, 4000);
+
+        const districtTranslations = {
+            'Colombo': { si: 'කොළඹ', ta: 'கொழும்பு' },
+            'Gampaha': { si: 'ගම්පහ', ta: 'கம்பஹா' },
+            'Kalutara': { si: 'කළුතර', ta: 'களுத்துறை' }
+        };
+
+        const cropTranslations = {
+            'Tomato': { si: 'තක්කාලි', ta: 'தக்காளி' },
+            'Capsicum': { si: 'මාළු මිරිස්', ta: 'குடை மிளகாய்' },
+            'Chilli (Green)': { si: 'අමු මිරිස්', ta: 'பச்சை மிளகாய்' },
+            'Chilli (Dried)': { si: 'වියළි මිරිස්', ta: 'காய்ந்த மிளகாய்' },
+            'Brinjal': { si: 'වම්බටු', ta: 'கத்தரிக்காய்' },
+            'Okra (Ladies Fingers)': { si: 'බණ්ඩක්කා', ta: 'வெண்டைக்காய்' },
+            'Vigna unguiculata (Cowpea)': { si: 'කව්පි (මෑ)', ta: 'தட்டைப்பயறு' }
+        };
+
+        const varietyTranslations = {
+            'Hybrid': { si: 'දෙමුහුන්', ta: 'கலப்பினம்' },
+            'Standard': { si: 'සාමාන්‍ය', ta: 'வழக்கமான' },
+            'Best Improved Vine': { si: 'හොඳම දියුණු කළ වැල්', ta: 'சிறந்த மேம்படுத்தப்பட்ட கொடி' },
+            'Improved Vine': { si: 'දියුණු කළ වැල්', ta: 'மேம்படுத்தப்பட்ட கொடி' },
+            'Mixed (OP+Hybrid)': { si: 'මිශ්‍ර (OP+දෙමුහුන්)', ta: 'கலப்பு (OP+கலப்பினம்)' },
+            'Open-Pollinated': { si: 'විවෘත පරාගිත', ta: 'திறந்த மகரந்தச் சேர்க்கை' }
+        };
+
+        const translations = {
+            en: {
+                headerSubtitle: "Smart Crop Forecasting System",
+                heroTitle: "Urban & Home Garden Decision Support",
+                heroDesc: "AI-powered predictive modeling for optimal yield forecasting and market revenue estimation in Colombo, Gampaha, and Kalutara districts.",
+                step1Tag: "Step 1 of 3",
+                step1Title: "Where is your garden located?",
+                step1Desc: "Select your district in the Western Province to get location-specific market demand and yields.",
+                colomboTitle: "Colombo",
+                badgeColombo: "High demand",
+                descColombo: "Premium urban market with high restaurant and supermarket buyer demand (+18% price premium).",
+                btnColombo: "Select Colombo",
+                gampahaTitle: "Gampaha",
+                badgeGampaha: "Rising demand",
+                descGampaha: "Rapidly urbanising peri-urban consumer base with strong middle-class growth (+4% price premium).",
+                btnGampaha: "Select Gampaha",
+                kalutaraTitle: "Kalutara",
+                badgeKalutara: "Moderate demand",
+                descKalutara: "Coastal market with steady year-round fresh produce turnover (-4% vs baseline).",
+                btnKalutara: "Select Kalutara",
+                backDistText: "Back to districts",
+                step2Tag: "Step 2 of 3 • ",
+                step2Title: "How large is your plot?",
+                step2Desc: "Enter your garden area in perches (Department of Agriculture standard for home gardening).",
+                labelPlotSize: "Plot size (Perches)",
+                sqmLabel: "Square Meters",
+                sqftLabel: "Square Feet",
+                btnGenForecast: 'Generate Crop Forecast <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>',
+                backPlotText: "Change plot size",
+                titlePrefix: "Crop Forecast — October 2026",
+                step3DescStart: "Recommended crops for your ",
+                step3DescMid: " perch plot in ",
+                step3DescEnd: ".",
+                thCrop: "Crop Name & Variety Details",
+                thYield: "Est. Yield",
+                thPrice: "Price / Kg",
+                thRevenue: "Est. Revenue",
+                currency: "LKR ",
+                unitKg: " kg",
+                varietyLabel: "Variety: "
+            },
+            si: {
+                headerSubtitle: "ස්මාර්ට් බෝග පුරෝකථන පද්ධතිය",
+                heroTitle: "නාගරික හා ගෙවතු වගා තීරණ සහාය පද්ධතිය",
+                heroDesc: "කොළඹ, ගම්පහ සහ කළුතර දිස්ත්‍රික්කවල ප්‍රශස්ත අස්වැන්න පුරෝකථනය කිරීමට සහ වෙළඳපල ආදායම ඇස්තමේන්තුව සඳහා කෘත්‍රිම බුද්ධි ආකෘතිය.",
+                step1Tag: "1 වන පියවර 3 කින්",
+                step1Title: "ඔබේ උයන පිහිටා ඇත්තේ කොතැනද?",
+                step1Desc: "ස්ථාන-විශේෂිත වෙළඳපල ඉල්ලුම සහ අස්වැන්න ලබා ගැනීම සඳහා බස්නාහිර පළාතේ ඔබේ දිස්ත්‍රික්කය තෝරන්න.",
+                colomboTitle: "කොළඹ",
+                badgeColombo: "අධික ඉල්ලුම",
+                descColombo: "ආපන ශාලා සහ සුපිරි වෙළඳසැල් වලින් ඉහළ ඉල්ලුමක් ඇති ප්‍රිමියම් නාගරික වෙළඳපොළ (+18% මිල වාසියක් ඇත).",
+                btnColombo: "කොළඹ තෝරන්න",
+                gampahaTitle: "ගම්පහ",
+                badgeGampaha: "ඉහළ යන ඉල්ලුම",
+                descGampaha: "මධ්‍යම පාංතික වර්ධනයක් සහිත වේගයෙන් නාගරීකරණය වන උප-නාගරික පාරිභෝගික පදනම (+4% මිල වාසියක් ඇත).",
+                btnGampaha: "ගම්පහ තෝරන්න",
+                kalutaraTitle: "කළුතර",
+                badgeKalutara: "මධ්‍යම ඉල්ලුම",
+                descKalutara: "නැවුම් බෝග අලෙවිය ස්ථාවරව පවතින වෙරළබඩ වෙළඳපොළ (-4% සාමාන්‍යයට වඩා).",
+                btnKalutara: "කළුතර තෝරන්න",
+                backDistText: "දිස්ත්‍රික්ක වෙත ආපසු",
+                step2Tag: "2 වන පියවර 3 කින් • ",
+                step2Title: "ඔබේ බිම් කොටස කොතරම් විශාලද?",
+                step2Desc: "ඔබේ උද්‍යාන ප්‍රදේශය පර්චස් වලින් ඇතුළත් කරන්න (ගෙවතු වගාව සඳහා කෘෂිකර්ම දෙපාර්තමේන්තුවේ ප්‍රමිතිය).",
+                labelPlotSize: "බිම් ප්‍රමාණය (පර්චස්)",
+                sqmLabel: "වර්ග මීටර්",
+                sqftLabel: "වර්ග අඩි",
+                btnGenForecast: 'බෝග පුරෝකථනය ලබා ගන්න <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>',
+                backPlotText: "බිම් ප්‍රමාණය වෙනස් කරන්න",
+                titlePrefix: "බෝග පුරෝකථනය — ඔක්තෝබර් 2026",
+                step3DescStart: "ඔබේ ",
+                step3DescMid: " පර්චස් බිම් කොටස සඳහා නිර්දේශිත බෝග (දිස්ත්‍රික්කය: ",
+                step3DescEnd: ").",
+                thCrop: "බෝගයේ නම සහ ප්‍රභේදය",
+                thYield: "අපේක්ෂිත අස්වැන්න",
+                thPrice: "කිලෝවක මිල",
+                thRevenue: "අපේක්ෂිත ආදායම",
+                currency: "රු. ",
+                unitKg: " කි.ග්‍රෑ.",
+                varietyLabel: "ප්‍රභේදය: "
+            },
+            ta: {
+                headerSubtitle: "ஸ்மார்ட் பயிர் முன்னறிவிப்பு அமைப்பு",
+                heroTitle: "நகர்ப்புற மற்றும் வீட்டுத் தோட்ட முடிவு ஆதரவு அமைப்பு",
+                heroDesc: "கொழும்பு, கம்பஹா மற்றும் களுத்துறை மாவட்டங்களில் உகந்த மகசூல் முன்னறிவிப்பு மற்றும் வருமான மதிப்பீட்டிற்கான AI மாதிரி.",
+                step1Tag: "படி 1 இல் 3",
+                step1Title: "உங்கள் தோட்டம் எங்குள்ளது?",
+                step1Desc: "சந்தை தேவை மற்றும் விளைச்சலைப் பெற மேல் மாகாணத்தில் உங்கள் மாவட்டத்தைத் தேர்ந்தெடுக்கவும்.",
+                colomboTitle: "கொழும்பு",
+                badgeColombo: "அதிக தேவை",
+                descColombo: "உணவகங்கள் மற்றும் பல்பொருள் அங்காடிகளிலிருந்து அதிக தேவையைக் கொண்ட பிரீமியம் நகர்ப்புற சந்தை (+18% விலை லாபம்).",
+                btnColombo: "கொழும்பைத் தேர்ந்தெடுக்கவும்",
+                gampahaTitle: "கம்பஹா",
+                badgeGampaha: "வளர்ந்துவரும் தேவை",
+                descGampaha: "நடுத்தர வர்க்க வளர்ச்சியுடன் வேகமாக நகர்ப்புறமாகும் புறநகர் நுகர்வோர் தளம் (+4% விலை லாபம்).",
+                btnGampaha: "கம்பஹாவைத் தேர்ந்தெடுக்கவும்",
+                kalutaraTitle: "களுத்துறை",
+                badgeKalutara: "மிதமான தேவை",
+                descKalutara: "புதிய விளைபொருள் விற்பனை சீராக இருக்கும் கடற்கரைச் சந்தை (-4% அடிப்படை).",
+                btnKalutara: "களுத்துறையைத் தேர்ந்தெடுக்கவும்",
+                backDistText: "மாவட்டங்களுக்குத் திரும்பு",
+                step2Tag: "படி 2 இல் 3 • ",
+                step2Title: "உங்கள் நிலம் எவ்வளவு பெரியது?",
+                step2Desc: "உங்கள் தோட்டப் பகுதியை பர்ச்சுகளில் உள்ளிடவும்.",
+                labelPlotSize: "நில அளவு (பர்ச்சுகள்)",
+                sqmLabel: "சதுர மீட்டர்",
+                sqftLabel: "சதுர அடி",
+                btnGenForecast: 'பயிர் முன்னறிவிப்பை உருவாக்குக <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>',
+                backPlotText: "நில அளவை மாற்றுக",
+                titlePrefix: "பயிர் முன்னறிவிப்பு — அக்டோபர் 2026",
+                step3DescStart: "உங்கள் ",
+                step3DescMid: " பર્ચ நிலத்திற்கான பரிந்துரைக்கப்பட்ட பயிர்கள் மாவட்டத்திற்கு: ",
+                step3DescEnd: ".",
+                thCrop: "பயிர் பெயர் & ரக விவரங்கள்",
+                thYield: "மதிப்பிடப்பட்ட மகசூல்",
+                thPrice: "கிலோ விலை",
+                thRevenue: "மதிப்பிடப்பட்ட வருமானம்",
+                currency: "ரூ. ",
+                unitKg: " கிலோ",
+                varietyLabel: "ரகம்: "
+            }
+        };
+
+        function selectDistrict(district) {
+            selectedDistrict = district;
+            let localizedDist = (currentLang !== 'en' && districtTranslations[district]) ? districtTranslations[district][currentLang] : district;
+            document.getElementById('lbl-district').innerText = localizedDist;
+            document.getElementById('lbl-district-summary').innerText = localizedDist;
+            showStep(2);
+        }
+
+        function calculateArea(val) {
+            currentPerches = parseFloat(val) || 0;
+            let sqm = (currentPerches * 25.3).toFixed(1);
+            let sqft = Math.round(currentPerches * 272);
+            document.getElementById('res-sqm').innerText = sqm + ' m²';
+            document.getElementById('res-sqft').innerText = sqft.toLocaleString() + ' sq ft';
+            document.getElementById('lbl-perches-summary').innerText = currentPerches;
+        }
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('selectedLang', lang);
+            
+            const t = translations[lang];
+            document.getElementById('hero-title').innerText = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            
+            document.getElementById('step1-tag').innerText = t.step1Tag;
+            document.getElementById('step1-title').innerText = t.step1Title;
+            document.getElementById('step1-desc').innerText = t.step1Desc;
+            
+            document.getElementById('card-title-colombo').innerText = t.colomboTitle;
+            document.getElementById('badge-colombo').innerText = t.badgeColombo;
+            document.getElementById('desc-colombo').innerText = t.descColombo;
+            document.getElementById('btn-colombo').innerText = t.btnColombo;
+
+            document.getElementById('card-title-gampaha').innerText = t.gampahaTitle;
+            document.getElementById('badge-gampaha').innerText = t.badgeGampaha;
+            document.getElementById('desc-gampaha').innerText = t.descGampaha;
+            document.getElementById('btn-gampaha').innerText = t.btnGampaha;
+
+            document.getElementById('card-title-kalutara').innerText = t.kalutaraTitle;
+            document.getElementById('badge-kalutara').innerText = t.badgeKalutara;
+            document.getElementById('desc-kalutara').innerText = t.descKalutara;
+            document.getElementById('btn-kalutara').innerText = t.btnKalutara;
+
+            document.getElementById('back-dist-text').innerText = t.backDistText;
+            
+            let localizedSelectedDist = districtTranslations[selectedDistrict] ? districtTranslations[selectedDistrict][currentLang] : selectedDistrict;
+            document.getElementById('step2-tag').innerHTML = t.step2Tag + `<span id="lbl-district">${localizedSelectedDist}</span>`;
+            document.getElementById('step2-title').innerText = t.step2Title;
+            document.getElementById('step2-desc').innerText = t.step2Desc;
+            document.getElementById('label-plot-size').innerText = t.labelPlotSize;
+            document.getElementById('sqm-label').innerText = t.sqmLabel;
+            document.getElementById('sqft-label').innerText = t.sqftLabel;
+            document.getElementById('btn-gen-forecast').innerHTML = t.btnGenForecast;
+            
+            document.getElementById('back-plot-text').innerText = t.backPlotText;
+            document.getElementById('step3-title').innerText = t.titlePrefix;
+            
+            const summaryDesc = document.getElementById('step3-desc-text');
+            if (summaryDesc) {
+                summaryDesc.innerHTML = `${t.step3DescStart}<span id="lbl-perches-summary" class="font-bold text-emerald-700">${currentPerches}</span>${t.step3DescMid}<span id="lbl-district-summary" class="font-bold text-emerald-700">${localizedSelectedDist}</span>${t.step3DescEnd}`;
+            }
+            
+            document.getElementById('th-crop').innerText = t.thCrop;
+            document.getElementById('th-yield').innerText = t.thYield;
+            document.getElementById('th-price').innerText = t.thPrice;
+            document.getElementById('th-revenue').innerText = t.thRevenue;
+
+            if (lastForecastData) {
+                renderTable(lastForecastData);
+            }
+        }
+
+        function renderTable(data) {
+            const tableBody = document.getElementById('forecast-results');
+            tableBody.innerHTML = '';
+            const t = translations[currentLang];
+
+            data.forEach(item => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-slate-50 transition-colors";
+                
+                let rawCrop = item.crop; 
+                let baseCropName = rawCrop;
+                let varietyType = '';
+
+                for (let key in cropTranslations) {
+                    if (rawCrop.startsWith(key)) {
+                        baseCropName = key;
+                        let remainder = rawCrop.substring(key.length).trim();
+                        if (remainder.startsWith('(') && remainder.endsWith(')')) {
+                            varietyType = remainder.substring(1, remainder.length - 1).trim();
+                        } else {
+                            varietyType = remainder;
+                        }
+                        break;
+                    }
+                }
+
+                let displayCropName = baseCropName;
+                if (currentLang === 'si' && cropTranslations[baseCropName]) {
+                    displayCropName = cropTranslations[baseCropName].si;
+                } else if (currentLang === 'ta' && cropTranslations[baseCropName]) {
+                    displayCropName = cropTranslations[baseCropName].ta;
+                }
+
+                let displayVarietyType = varietyType;
+                if (currentLang !== 'en' && varietyTranslations[varietyType]) {
+                    displayVarietyType = varietyTranslations[varietyType][currentLang];
+                }
+
+                let varLabel = t.varietyLabel;
+                let varietyNamesText = item.variety_names || 'Standard';
+                
+                row.innerHTML = `
+                    <td class="py-4 px-6 font-bold text-slate-900">
+                        ${displayCropName} <span class="text-slate-500 font-medium">(${displayVarietyType})</span>
+                        <span class="block text-xs font-normal text-emerald-700 mt-0.5">${varLabel}${varietyNamesText}</span>
+                    </td>
+                    <td class="py-4 px-6 text-slate-800 font-semibold">${item.yield_kg}${t.unitKg}</td>
+                    <td class="py-4 px-6 text-slate-600">${t.currency}${item.price_per_kg}</td>
+                    <td class="py-4 px-6 font-extrabold text-emerald-700">${t.currency}${item.revenue_lkr.toLocaleString()}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        async function showStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            // Show Hero Banner ONLY on Step 1, hide completely on Step 2 and Step 3
+            const heroBanner = document.getElementById('hero-banner');
+            if (heroBanner) {
+                heroBanner.style.display = (step === 1) ? 'block' : 'none';
+            }
+
+            if (step === 3) {
+                try {
+                    const response = `http://127.0.0.1:8000/api/forecast?district=${encodeURIComponent(selectedDistrict)}&perches=${currentPerches}`;
+                    const res = await fetch(response, { method: 'POST' });
+                    const data = await res.json();
+                    
+                    if (data && data.forecasts) {
+                        lastForecastData = data.forecasts;
+                        renderTable(lastForecastData);
+                    }
+                } catch (error) {
+                    console.error('Error connecting to FastAPI backend:', error);
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

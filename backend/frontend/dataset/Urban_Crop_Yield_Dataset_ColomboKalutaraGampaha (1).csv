@@ -1,0 +1,13 @@
+Crop_English,Crop_Sinhala,Scientific_Name,Variety_Type,Variety_Names,Spacing_cm,Yield_Min_t_per_ha,Yield_Max_t_per_ha,Yield_Min_kg_per_1Perch,Yield_Max_kg_per_1Perch,Yield_Min_kg_per_2Perch,Yield_Max_kg_per_2Perch,Source_URL
+Tomato,තක්කාලි,Solanum lycopersicon,Mixed (OP+Hybrid),"HORDI Tomato Hybrid 03; Thilina; KWR; T245; Ravi; Mahesha; Tharindu; Rajitha; Rashmi; Bhathiya; KC1; Lanka Cherry",80x50,20,30,50.6,75.9,101.2,151.8,https://doa.gov.lk/sinhala-hordi-crop-tomato/
+Capsicum,මාළු මිරිස්,Capsicum annuum,Open-Pollinated,"CA 8; Gannoruwa Prarthana",40x40,10,15,25.3,37.95,50.6,75.9,https://doa.gov.lk/sinhala-hordi-crop-capsicum/
+Capsicum,මාළු මිරිස්,Capsicum annuum,Hybrid,"Hungarian Yellow Wax (HYW); LYW",15x30,20,25,50.6,63.25,101.2,126.5,https://doa.gov.lk/sinhala-hordi-crop-capsicum/
+Brinjal,වම්බටු,Solanum melongena,Standard/Hybrid,"Amanda F1; Anjali F1; HORDI Lena Iri; Thinnaveli Purple; Padagoda; SM 164",90x60,15,18,37.95,45.54,75.9,91.08,https://doa.gov.lk/sinhala-hordi-crop-brinjal/
+Okra (Ladies Fingers),බණ්ඩක්කා,Abelmoschus esculentus,Standard,"MI5; MI7; Haritha",90x60,10,15,25.3,37.95,50.6,75.9,https://doa.gov.lk/sinhala-hordi-crop-okra/
+Okra (Ladies Fingers),බණ්ඩක්කා,Abelmoschus esculentus,Hybrid,"OKH1",90x60,30,30,75.9,75.9,151.8,151.8,https://doa.gov.lk/sinhala-hordi-crop-okra/
+Vigna unguiculata (Cowpea),මෑ,Vigna unguiculata,Traditional Bush,"Bushitha (local); Podu Polon Mae",60-75x20,9,10,22.77,25.3,45.54,50.6,https://doa.gov.lk/sinhala-hordi-crop-yard-long-bean/
+Vigna unguiculata (Cowpea),මෑ,Vigna unguiculata,Improved Vine,"Gannoruwa A9",90x30,21,24,53.13,60.72,106.26,121.44,https://doa.gov.lk/sinhala-hordi-crop-yard-long-bean/
+Vigna unguiculata (Cowpea),මෑ,Vigna unguiculata,Best Improved Vine,"Gannoruwa Havari",90x30,35,35,88.55,88.55,177.1,177.1,https://doa.gov.lk/sinhala-hordi-crop-yard-long-bean/
+Chilli (Green),මිරිස්,Capsicum annuum,Standard,"MI 1; MI 2; K A 02; Arunalu; Galkiriyagama Waranaya",60x60,12,15,30.36,37.95,60.72,75.9,https://doa.gov.lk/field-crops-chilli-si/
+Chilli (Green),මිරිස්,Capsicum annuum,Hybrid,"MI CH HY 01; MI CH HY 02",60x45,30,35,75.9,88.55,151.8,177.1,https://doa.gov.lk/field-crops-chilli-si/
+Chilli (Dried),මිරිස්,Capsicum annuum,Standard,"MI 1; MI 2; MI HOT; MI GREEN",60x60,3,4,7.59,10.12,15.18,20.24,https://doa.gov.lk/field-crops-chilli-si/
